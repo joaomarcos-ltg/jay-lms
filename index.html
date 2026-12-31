@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jay Munhoz — American English & Tech | Plataforma LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            navy: {
+              950: '#0b1120',
+              900: '#0f172a',
+              850: '#162033',
+              800: '#1e293b',
+              700: '#334155',
+            },
+            brand: {
+              orange: '#f97316',
+              orangeLight: '#fb923c',
+              cyan: '#0ea5e9',
+              cyanLight: '#38bdf8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0b1120;
+      color: #f1f5f9;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .glass-card {
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.85) 0%, rgba(22, 32, 51, 0.92) 100%);
+      border: 1px solid #334155;
+      backdrop-filter: blur(8px);
+    }
+    .glow-orange {
+      box-shadow: 0 0 24px -8px rgba(249, 115, 22, 0.35);
+    }
+    .glow-cyan {
+      box-shadow: 0 0 24px -8px rgba(14, 165, 233, 0.35);
+    }
+    .word-chip {
+      transition: all 0.15s ease;
+    }
+    .word-chip:active {
+      transform: scale(0.95);
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0b1120; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+    .fade-in { animation: fadeIn 0.25s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-brand-orange/30 selection:text-white">
+
+  <!-- Toast / Message Box (no alert/confirm) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-40 border-b border-navy-700/80 bg-navy-950/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center justify-between">
+        <button onclick="navigateHome()" class="flex items-center gap-3 text-left group">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-brand-orange to-amber-500 flex items-center justify-center shadow-lg glow-orange shrink-0">
+            <span class="font-extrabold text-white text-lg tracking-tight">JM</span>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-white text-base sm:text-lg leading-tight group-hover:text-brand-cyanLight transition">Jay Munhoz</span>
+              <span class="hidden sm:inline-block text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-brand-cyan/15 text-brand-cyanLight border border-brand-cyan/30">American English &amp; Tech</span>
+            </div>
+            <p class="text-xs text-slate-400 leading-tight mt-0.5">English Teacher &bull; Senior Bilingual IT Support Analyst</p>
+          </div>
+        </button>
+      </div>
+
+      <!-- View Toggle Switch -->
+      <div class="flex items-center gap-2 bg-navy-900 p-1 rounded-xl border border-navy-700 self-start md:self-auto w-full md:w-auto">
+        <button id="btn-view-student" onclick="switchView('student')" class="flex-1 md:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 bg-brand-orange text-white shadow">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+          Área do Aluno
+        </button>
+        <button id="btn-view-admin" onclick="switchView('admin')" class="flex-1 md:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-slate-300 hover:text-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          Painel do Professor / Admin
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <!-- ==================== STUDENT VIEW ==================== -->
+    <section id="view-student" class="fade-in space-y-8">
+      <!-- Sub-navigation for Student -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <button id="tab-student-dashboard" onclick="setStudentTab('dashboard')" class="px-4 py-2 rounded-xl text-sm font-semibold bg-navy-800 text-white border border-brand-cyan/40 transition">
+            Trilhas CEFR (A1–C2)
+          </button>
+          <button id="tab-student-history" onclick="setStudentTab('history')" class="px-4 py-2 rounded-xl text-sm font-semibold bg-navy-900 text-slate-400 hover:text-white border border-navy-700 transition flex items-center gap-2">
+            Histórico de Atividades
+            <span id="history-badge" class="text-[11px] px-2 py-0.5 rounded-full bg-brand-cyan/20 text-brand-cyanLight">0</span>
+          </button>
+        </div>
+        <button onclick="resetDemoData()" class="text-xs text-slate-400 hover:text-brand-orangeLight underline underline-offset-4 transition">
+          Restaurar dados de demonstração
+        </button>
+      </div>
+
+      <!-- Student Dashboard View -->
+      <div id="student-dashboard-content" class="space-y-8">
+        <!-- Welcome & Overall Progress -->
+        <div class="glass-card rounded-2xl p-5 sm:p-7 relative overflow-hidden">
+          <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-brand-cyan/10 blur-3xl pointer-events-none"></div>
+          <div class="absolute -left-12 -bottom-12 w-56 h-56 rounded-full bg-brand-orange/10 blur-3xl pointer-events-none"></div>
+
+          <div class="relative flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="space-y-2 max-w-2xl">
+              <div class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1 rounded-full bg-brand-orange/15 text-brand-orangeLight border border-brand-orange/30">
+                <span class="w-2 h-2 rounded-full bg-brand-orange animate-pulse"></span>
+                Demonstração Enxuta • Todos os níveis CEFR (A1 a C2)
+              </div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                Bem-vindo de volta, <span class="text-brand-cyanLight">Aluno Demo</span>!
+              </h1>
+              <p class="text-sm sm:text-base text-slate-300">
+                Avance em pequenas lições práticas com áudio em inglês, correção imediata e desbloqueio progressivo de unidades.
+              </p>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-4 shrink-0">
+              <div class="bg-navy-900/90 border border-navy-700 rounded-xl p-3 sm:p-4 text-center">
+                <div id="stat-overall-pct" class="text-xl sm:text-2xl font-extrabold text-brand-cyanLight">0%</div>
+                <div class="text-[11px] sm:text-xs text-slate-400 mt-1">Progresso Geral</div>
+              </div>
+              <div class="bg-navy-900/90 border border-navy-700 rounded-xl p-3 sm:p-4 text-center">
+                <div id="stat-completed-count" class="text-xl sm:text-2xl font-extrabold text-emerald-400">0/0</div>
+                <div class="text-[11px] sm:text-xs text-slate-400 mt-1">Lições Feitas</div>
+              </div>
+              <div class="bg-navy-900/90 border border-navy-700 rounded-xl p-3 sm:p-4 text-center">
+                <div id="stat-xp" class="text-xl sm:text-2xl font-extrabold text-brand-orangeLight">0 XP</div>
+                <div class="text-[11px] sm:text-xs text-slate-400 mt-1">Pontuação</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Overall Progress Bar -->
+          <div class="relative mt-6">
+            <div class="flex justify-between text-xs font-medium text-slate-400 mb-2">
+              <span>Evolução Completa da Trilha (A1 &rarr; C2)</span>
+              <span id="stat-overall-label" class="text-white">0% concluído</span>
+            </div>
+            <div class="w-full h-3 bg-navy-950 rounded-full overflow-hidden border border-navy-700">
+              <div id="stat-overall-bar" class="h-full bg-gradient-to-r from-brand-cyan via-sky-400 to-brand-orange rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CEFR Levels Grid -->
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-lg sm:text-xl font-bold text-white">Níveis de Proficiência (CEFR)</h2>
+            <span class="text-xs text-slate-400">Clique em um nível para ver as micro-lições</span>
+          </div>
+          <div id="cefr-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+        </div>
+      </div>
+
+      <!-- Level Detail (Lessons List) -->
+      <div id="student-level-content" class="hidden space-y-6 fade-in">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <button onclick="backToLevels()" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-300 hover:text-white transition self-start">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            Voltar para todos os níveis
+          </button>
+          <div id="level-detail-badge" class="text-xs font-semibold px-3 py-1 rounded-full bg-brand-cyan/15 text-brand-cyanLight border border-brand-cyan/30 self-start sm:self-auto"></div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 sm:p-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <h2 id="level-detail-title" class="text-2xl font-extrabold text-white"></h2>
+              <p id="level-detail-desc" class="text-sm text-slate-300 mt-1"></p>
+            </div>
+            <div class="w-full md:w-64 shrink-0">
+              <div class="flex justify-between text-xs font-semibold mb-1.5">
+                <span class="text-slate-400">Progresso do Nível</span>
+                <span id="level-detail-pct" class="text-brand-cyanLight">0%</span>
+              </div>
+              <div class="w-full h-2.5 bg-navy-950 rounded-full overflow-hidden border border-navy-700">
+                <div id="level-detail-bar" class="h-full bg-gradient-to-r from-brand-cyan to-brand-orange rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="lessons-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- Interactive Lesson & Exercise View -->
+      <div id="student-lesson-content" class="hidden space-y-6 fade-in">
+        <div class="flex items-center justify-between gap-4">
+          <button onclick="backToLevelDetail()" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-300 hover:text-white transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            Voltar para as lições do nível
+          </button>
+          <span id="lesson-view-category" class="text-xs font-semibold px-3 py-1 rounded-full"></span>
+        </div>
+
+        <!-- Lesson Explanation Card -->
+        <div class="glass-card rounded-2xl p-5 sm:p-7 space-y-5">
+          <div>
+            <div id="lesson-view-meta" class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1"></div>
+            <h2 id="lesson-view-title" class="text-2xl sm:text-3xl font-extrabold text-white"></h2>
+            <p id="lesson-view-summary" class="text-sm sm:text-base text-slate-300 mt-2 leading-relaxed"></p>
+          </div>
+
+          <div id="lesson-examples-container" class="space-y-3"></div>
+
+          <div id="lesson-tip-box" class="bg-brand-orange/10 border border-brand-orange/30 rounded-xl p-4 text-sm text-amber-100 flex items-start gap-3">
+            <span class="text-lg leading-none">💡</span>
+            <div id="lesson-tip-text"></div>
+          </div>
+        </div>
+
+        <!-- Interactive Exercise Card -->
+        <div class="glass-card rounded-2xl p-5 sm:p-7 space-y-6 border-brand-cyan/40">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-navy-700 pb-4">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-brand-cyanLight">Exercício Interativo</span>
+              <h3 id="exercise-type-label" class="text-lg font-bold text-white"></h3>
+            </div>
+            <span class="text-xs px-3 py-1 rounded-full bg-navy-900 border border-navy-700 text-slate-300">Correção imediata &bull; +100 XP</span>
+          </div>
+
+          <div id="exercise-prompt-area" class="space-y-4"></div>
+
+          <!-- Feedback Area -->
+          <div id="exercise-feedback" class="hidden rounded-xl p-4 text-sm font-medium border"></div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button id="btn-submit-exercise" onclick="submitExercise()" class="px-6 py-3 rounded-xl bg-brand-orange hover:bg-brand-orangeLight text-white font-bold text-sm transition shadow-lg glow-orange">
+              Verificar Resposta
+            </button>
+            <button id="btn-next-lesson" onclick="goToNextLesson()" class="hidden px-6 py-3 rounded-xl bg-brand-cyan hover:bg-brand-cyanLight text-navy-950 font-bold text-sm transition shadow-lg glow-cyan">
+              Ir para a Próxima Lição &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- History Tab Content -->
+      <div id="student-history-content" class="hidden space-y-5 fade-in">
+        <div class="glass-card rounded-2xl p-5 sm:p-6">
+          <h2 class="text-xl font-bold text-white">Histórico de Lições e Resultados</h2>
+          <p class="text-sm text-slate-400 mt-1">Registro de todas as atividades concluídas, datas, níveis e pontuações.</p>
+          <div id="history-table-container" class="mt-5 overflow-x-auto"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ADMIN / TEACHER VIEW ==================== -->
+    <section id="view-admin" class="hidden fade-in space-y-8">
+      <!-- Admin Header -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-orangeLight">Painel Administrativo</span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-white">Gestão do Professor — Jay Munhoz</h1>
+          <p class="text-sm text-slate-400 mt-1">Cadastre alunos, atribua níveis CEFR, crie novas lições e libere ou bloqueie conteúdos em tempo real.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="openModal('modal-add-student')" class="px-4 py-2.5 rounded-xl bg-brand-cyan hover:bg-brand-cyanLight text-navy-950 font-bold text-sm transition shadow">
+            + Cadastrar Aluno
+          </button>
+          <button onclick="openModal('modal-add-lesson')" class="px-4 py-2.5 rounded-xl bg-brand-orange hover:bg-brand-orangeLight text-white font-bold text-sm transition shadow">
+            + Criar Nova Lição
+          </button>
+        </div>
+      </div>
+
+      <!-- Overview Stats -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="glass-card rounded-2xl p-5">
+          <div class="text-xs text-slate-400 font-medium">Total de Alunos</div>
+          <div id="admin-stat-students" class="text-3xl font-extrabold text-white mt-2">0</div>
+          <div class="text-[11px] text-emerald-400 mt-1">Ativos na plataforma</div>
+        </div>
+        <div class="glass-card rounded-2xl p-5">
+          <div class="text-xs text-slate-400 font-medium">Média de Desempenho</div>
+          <div id="admin-stat-avg" class="text-3xl font-extrabold text-brand-cyanLight mt-2">0%</div>
+          <div class="text-[11px] text-slate-400 mt-1">Baseada nos exercícios</div>
+        </div>
+        <div class="glass-card rounded-2xl p-5">
+          <div class="text-xs text-slate-400 font-medium">Lições Cadastradas</div>
+          <div id="admin-stat-lessons" class="text-3xl font-extrabold text-brand-orangeLight mt-2">0</div>
+          <div class="text-[11px] text-slate-400 mt-1">Distribuídas de A1 a C2</div>
+        </div>
+        <div class="glass-card rounded-2xl p-5">
+          <div class="text-xs text-slate-400 font-medium">Unidades Liberadas</div>
+          <div id="admin-stat-unlocked" class="text-3xl font-extrabold text-emerald-400 mt-2">0</div>
+          <div class="text-[11px] text-slate-400 mt-1">Sincronizado com Aluno</div>
+        </div>
+      </div>
+
+      <!-- Students Management Table -->
+      <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-bold text-white">Gerenciamento de Alunos</h2>
+            <p class="text-xs text-slate-400">Altere o nível CEFR atribuído ou visualize o desempenho individual.</p>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[680px]">
+            <thead>
+              <tr class="border-b border-navy-700 text-[11px] uppercase tracking-wider text-slate-400">
+                <th class="py-3 px-3">Aluno</th>
+                <th class="py-3 px-3">Nível CEFR</th>
+                <th class="py-3 px-3">Progresso</th>
+                <th class="py-3 px-3">Média</th>
+                <th class="py-3 px-3 text-right">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="admin-students-tbody" class="divide-y divide-navy-700/60 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Lessons & Content Manager -->
+      <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-white">Gerenciamento de Conteúdos &amp; Lições</h2>
+            <p class="text-xs text-slate-400">Libere ou bloqueie unidades imediatamente — a mudança reflete na Área do Aluno.</p>
+          </div>
+          <select id="admin-level-filter" onchange="renderAdminLessons()" class="bg-navy-900 border border-navy-700 text-sm text-white rounded-xl px-3 py-2 focus:outline-none focus:border-brand-cyan">
+            <option value="ALL">Todos os Níveis (A1–C2)</option>
+            <option value="A1">A1 – Beginner</option>
+            <option value="A2">A2 – Elementary</option>
+            <option value="B1">B1 – Intermediate</option>
+            <option value="B2">B2 – Upper-Intermediate</option>
+            <option value="C1">C1 – Advanced</option>
+            <option value="C2">C2 – Proficiency</option>
+          </select>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[720px]">
+            <thead>
+              <tr class="border-b border-navy-700 text-[11px] uppercase tracking-wider text-slate-400">
+                <th class="py-3 px-3">Nível</th>
+                <th class="py-3 px-3">Lição</th>
+                <th class="py-3 px-3">Categoria</th>
+                <th class="py-3 px-3">Tipo de Exercício</th>
+                <th class="py-3 px-3">Status</th>
+                <th class="py-3 px-3 text-right">Controle</th>
+              </tr>
+            </thead>
+            <tbody id="admin-lessons-tbody" class="divide-y divide-navy-700/60 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-navy-800 bg-navy-950/80 py-6 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+      <div><strong class="text-white">Jay Munhoz</strong> &bull; American English &amp; Tech (LMS Prototype)</div>
+      <div>Dados salvos localmente no navegador (<code class="text-brand-cyanLight">localStorage</code>)</div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- Add Student Modal -->
+  <div id="modal-add-student" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-2xl w-full max-w-md p-6 space-y-5 fade-in">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-white">Cadastrar Novo Aluno</h3>
+        <button onclick="closeModal('modal-add-student')" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+      <form onsubmit="handleAddStudent(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Nome completo</label>
+          <input id="new-student-name" type="text" required placeholder="Ex: Gabriel Mendes" class="w-full bg-navy-950 border border-navy-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-brand-cyan" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">E-mail</label>
+          <input id="new-student-email" type="email" required placeholder="gabriel@exemplo.com" class="w-full bg-navy-950 border border-navy-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-brand-cyan" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Nível CEFR inicial</label>
+          <select id="new-student-level" class="w-full bg-navy-950 border border-navy-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-brand-cyan">
+            <option value="A1">A1 – Beginner</option>
+            <option value="A2">A2 – Elementary</option>
+            <option value="B1" selected>B1 – Intermediate</option>
+            <option value="B2">B2 – Upper-Intermediate</option>
+            <option value="C1">C1 – Advanced</option>
+            <option value="C2">C2 – Proficiency</option>
+          </select>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('modal-add-student')" class="px-4 py-2 rounded-xl bg-navy-800 text-slate-300 text-sm font-semibold hover:text-white">Cancelar</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-brand-cyan hover:bg-brand-cyanLight text-navy-950 text-sm font-bold">Salvar Aluno</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Lesson Modal -->
+  <div id="modal-add-lesson" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-2xl w-full max-w-lg p-6 space-y-5 max-h-[90vh] overflow-y-auto fade-in">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-white">Criar Nova Lição</h3>
+        <button onclick="closeModal('modal-add-lesson')" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+      <form onsubmit="handleAddLesson(event)" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Nível CEFR</label>
+            <select id="new-lesson-level" class="w-full bg-navy-950 border border-navy-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-brand-orange">
+              <option value="A1">A1 – Beginner</option>
+              <option value="A2">A2 – Elementary</option>
+              <option value="B1">B1 – Intermediate</option>
+              <option value="B2">B2 – Upper-Intermediate</option>
+              <option value="C1">C1 – Advanced</option>
+              <option value="C2">C2 – Proficiency</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Categoria</label>
+            <select id="new-lesson-category" class="w-full bg-navy-950 border border-navy-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-brand-orange">
+              <option value="Grammar">Grammar (Gramática)</option>
+              <option value="Vocabulary">Vocabulary (Vocabulário)</option>
+              <option value="Daily Expressions">Daily Expressions</option>
+              <option value="Speaking">Speaking (Conversação)</option>
+              <option value="Reading">Reading (Leitura)</option>
+              <option value="Listening">Listening (Audição)</option>
+              <option value="Practice">Practice / Quiz</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Título da Lição</label>
+          <input id="new-lesson-title" type="text" required placeholder="Ex: Phrasal Verbs for Tech Support" class="w-full bg-navy-950 border border-navy-700 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-brand-orange" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Resumo / Conteúdo</label>
+          <textarea id="new-lesson-summary" rows="2" required placeholder="Explicação breve do conteúdo desta micro-lição..." class="w-full bg-navy-950 border border-navy-700 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-brand-orange"></textarea>
+        </div>
+        <div class="border-t border-navy-700 pt-3 space-y-3">
+          <div class="text-xs font-bold uppercase tracking-wider text-brand-cyanLight">Exercício de Múltipla Escolha</div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Pergunta</label>
+            <input id="new-lesson-question" type="text" required placeholder="Ex: What does 'figure out' mean?" class="w-full bg-navy-950 border border-navy-700 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-brand-cyan" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input id="new-lesson-opt1" type="text" required placeholder="Opção A (ex: Resolver/Descobrir)" class="bg-navy-950 border border-navy-700 rounded-xl px-3 py-2 text-xs text-white" />
+            <input id="new-lesson-opt2" type="text" required placeholder="Opção B (ex: Desligar)" class="bg-navy-950 border border-navy-700 rounded-xl px-3 py-2 text-xs text-white" />
+            <input id="new-lesson-opt3" type="text" required placeholder="Opção C (ex: Reiniciar)" class="bg-navy-950 border border-navy-700 rounded-xl px-3 py-2 text-xs text-white" />
+            <select id="new-lesson-correct" class="bg-navy-950 border border-navy-700 rounded-xl px-3 py-2 text-xs text-white">
+              <option value="0">Correta: Opção A</option>
+              <option value="1">Correta: Opção B</option>
+              <option value="2">Correta: Opção C</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('modal-add-lesson')" class="px-4 py-2 rounded-xl bg-navy-800 text-slate-300 text-sm font-semibold hover:text-white">Cancelar</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-brand-orange hover:bg-brand-orangeLight text-white text-sm font-bold">Publicar Lição</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Student Detail Modal (Admin) -->
+  <div id="modal-student-detail" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-2xl w-full max-w-md p-6 space-y-4 fade-in">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-white">Desempenho do Aluno</h3>
+        <button onclick="closeModal('modal-student-detail')" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+      <div id="student-detail-body" class="space-y-4 text-sm"></div>
+      <div class="flex justify-end pt-2">
+        <button onclick="closeModal('modal-student-detail')" class="px-5 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 text-white text-sm font-semibold">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'jay_munhoz_lms_v1';
+
+    const LEVELS = [
+      { id: 'A1', name: 'Beginner', pt: 'Iniciante', desc: 'Fundamentos do inglês, apresentações, verbo to be e frases do dia a dia.', color: 'from-emerald-500 to-teal-400' },
+      { id: 'A2', name: 'Elementary', pt: 'Básico', desc: 'Rotina, passado simples, conversas curtas e situações práticas de viagem.', color: 'from-sky-500 to-cyan-400' },
+      { id: 'B1', name: 'Intermediate', pt: 'Intermediário', desc: 'Comunicação independente, inglês para trabalho, TI e reuniões diárias (dailies).', color: 'from-blue-500 to-indigo-400' },
+      { id: 'B2', name: 'Upper-Intermediate', pt: 'Intermediário Superior', desc: 'Argumentação, expressões idiomáticas, suporte técnico bilíngue e entrevistas.', color: 'from-violet-500 to-purple-400' },
+      { id: 'C1', name: 'Advanced', pt: 'Avançado', desc: 'Fluência natural, liderança em projetos globais, apresentações e escrita executiva.', color: 'from-orange-500 to-amber-400' },
+      { id: 'C2', name: 'Proficiency', pt: 'Proficiência', desc: 'Domínio completo de nuances, retórica avançada e negociações de alto nível.', color: 'from-rose-500 to-orange-400' }
+    ];
+
+    const CATEGORY_META = {
+      'Grammar': { label: 'Gramática', cls: 'bg-sky-500/15 text-sky-300 border-sky-500/30', icon: '📘' },
+      'Vocabulary': { label: 'Vocabulário', cls: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30', icon: '🧩' },
+      'Daily Expressions': { label: 'Expressões', cls: 'bg-amber-500/15 text-amber-300 border-amber-500/30', icon: '💬' },
+      'Speaking': { label: 'Conversação', cls: 'bg-purple-500/15 text-purple-300 border-purple-500/30', icon: '🎙️' },
+      'Reading': { label: 'Leitura', cls: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30', icon: '📖' },
+      'Listening': { label: 'Audição', cls: 'bg-rose-500/15 text-rose-300 border-rose-500/30', icon: '🎧' },
+      'Practice': { label: 'Prática / Quiz', cls: 'bg-orange-500/15 text-orange-300 border-orange-500/30', icon: '⚡' }
+    };
+
+    const EXERCISE_TYPE_LABELS = {
+      'multiple_choice': 'Múltipla Escolha',
+      'fill_blank': 'Completar a Frase',
+      'word_order': 'Organizar Palavras para Formar a Frase',
+      'error_spot': 'Identificar Erro Gramatical',
+      'translation': 'Tradução de Frase',
+      'vocabulary': 'Exercício de Vocabulário'
+    };
+
+    function getDefaultState() {
+      return {
+        currentView: 'student',
+        completedLessons: {}, // { lessonId: score }
+        history: [], // [{ lessonId, title, level, category, score, date }]
+        students: [
+          { id: 's1', name: 'Lucas Silva', email: 'lucas.silva@tech.com', level: 'B1', progress: 68, avgScore: 88, completedCount: 11 },
+          { id: 's2', name: 'Mariana Costa', email: 'mariana.costa@email.com', level: 'A2', progress: 42, avgScore: 92, completedCount: 7 },
+          { id: 's3', name: 'Rafael Oliveira', email: 'rafael.dev@startup.io', level: 'B2', progress: 81, avgScore: 95, completedCount: 14 },
+          { id: 's4', name: 'Ana Beatriz', email: 'ana.b@globalcorp.com', level: 'C1', progress: 55, avgScore: 90, completedCount: 9 }
+        ],
+        lessons: [
+          // A1
+          {
+            id: 'a1-1', level: 'A1', category: 'Grammar', title: 'Verb To Be: Apresentações',
+            summary: 'Aprenda a se apresentar e falar sua profissão de forma natural usando am, is e are.',
+            examples: [
+              { en: "Hi, I'm Jay. I'm an English teacher.", pt: "Oi, eu sou o Jay. Eu sou professor de inglês." },
+              { en: "She is a software developer from Brazil.", pt: "Ela é desenvolvedora de software do Brasil." }
+            ],
+            tip: 'No inglês americano falado, quase sempre usamos contrações: I am → I’m, You are → You’re, He is → He’s.',
+            unlocked: true,
+            exercise: {
+              type: 'multiple_choice',
+              question: 'Complete corretamente: "They ___ my teammates from the IT department."',
+              options: ['is', 'are', 'am'],
+              correct: 1,
+              explanation: 'Com o sujeito plural "They", usamos sempre o verbo "are".'
+            }
+          },
+          {
+            id: 'a1-2', level: 'A1', category: 'Daily Expressions', title: 'Cumprimentos do Dia a Dia',
+            summary: 'Como cumprimentar colegas e clientes de forma amigável em reuniões ou no chat.',
+            examples: [
+              { en: "How's it going? Pretty good, thanks!", pt: "Como vão as coisas? Tudo ótimo, obrigado!" },
+              { en: "Nice to meet you. Have a great day!", pt: "Prazer em conhecer você. Tenha um ótimo dia!" }
+            ],
+            tip: '"How’s it going?" é mais natural e comum no dia a dia do que "How are you doing today?".',
+            unlocked: false,
+            exercise: {
+              type: 'word_order',
+              question: 'Clique nas palavras na ordem correta para formar: "Prazer em conhecer você."',
+              words: ['you', 'to', 'Nice', 'meet'],
+              correctSentence: 'Nice to meet you',
+              explanation: 'A expressão fixa é "Nice to meet you".'
+            }
+          },
+          {
+            id: 'a1-3', level: 'A1', category: 'Vocabulary', title: 'Palavras Essenciais de Escritório e TI',
+            summary: 'Vocabulário básico que você usa todos os dias em chamadas e e-mails.',
+            examples: [
+              { en: "Please check your password and try again.", pt: "Por favor, verifique sua senha e tente novamente." },
+              { en: "Let me share my screen with you.", pt: "Deixe-me compartilhar minha tela com você." }
+            ],
+            tip: 'Em inglês, "screen" significa tela e "password" é senha.',
+            unlocked: false,
+            exercise: {
+              type: 'vocabulary',
+              question: 'Qual é o significado da palavra "keyboard" em português?',
+              options: ['Teclado', 'Monitor', 'Fone de ouvido'],
+              correct: 0,
+              explanation: '"Keyboard" significa teclado (key = tecla, board = placa/painel).'
+            }
+          },
+
+          // A2
+          {
+            id: 'a2-1', level: 'A2', category: 'Grammar', title: 'Simple Past em Relatos Curtos',
+            summary: 'Conte o que você fez ontem usando verbos regulares (-ed) e irregulares.',
+            examples: [
+              { en: "I fixed the login bug yesterday.", pt: "Eu corrigi o erro de login ontem." },
+              { en: "We had a great meeting last Friday.", pt: "Nós tivemos uma ótima reunião na sexta passada." }
+            ],
+            tip: 'Para perguntas no passado, use "Did" + verbo na forma base: "Did you restart the computer?"',
+            unlocked: true,
+            exercise: {
+              type: 'fill_blank',
+              question: 'Digite a forma correta no passado de "work" para completar a frase:',
+              sentence: 'Yesterday I ___ from home all day.',
+              answer: 'worked',
+              explanation: '"Work" é um verbo regular; no passado simples basta adicionar "-ed" → worked.'
+            }
+          },
+          {
+            id: 'a2-2', level: 'A2', category: 'Listening', title: 'Entendendo Pedidos Rápidos',
+            summary: 'Treine seu ouvido para perguntas comuns em chamadas online e viagens.',
+            examples: [
+              { en: "Could you repeat that a bit slower, please?", pt: "Você poderia repetir isso um pouco mais devagar, por favor?" },
+              { en: "Wait a second, my internet is lagging.", pt: "Espera um segundo, minha internet está travando." }
+            ],
+            tip: 'Clique no botão "Ouvir" para praticar a pronúncia natural antes de responder.',
+            unlocked: false,
+            exercise: {
+              type: 'translation',
+              question: 'Traduza a frase: "Can you hear me?"',
+              accepted: ['voce consegue me ouvir', 'você consegue me ouvir', 'consegue me ouvir', 'pode me ouvir', 'voce pode me ouvir'],
+              explanation: '"Can you hear me?" significa "Você consegue me ouvir?" / "Pode me ouvir?".'
+            }
+          },
+
+          // B1
+          {
+            id: 'b1-1', level: 'B1', category: 'Speaking', title: 'Daily Stand-up Meetings (Dailies)',
+            summary: 'Estruture sua fala em reuniões diárias de equipes globais de tecnologia.',
+            examples: [
+              { en: "Yesterday I wrapped up the API integration.", pt: "Ontem eu concluí a integração da API." },
+              { en: "I'm currently blocked by a permission issue.", pt: "Atualmente estou travado por um problema de permissão." }
+            ],
+            tip: 'Use "wrap up" no lugar de "finish" para soar ainda mais natural no ambiente corporativo americano.',
+            unlocked: true,
+            exercise: {
+              type: 'word_order',
+              question: 'Monte a frase: "Estou trabalhando no ticket agora."',
+              words: ['ticket', 'working', 'now', "I'm", 'the', 'on'],
+              correctSentence: "I'm working on the ticket now",
+              explanation: 'A preposição correta com "working" (em uma tarefa) é "on": working on the ticket.'
+            }
+          },
+          {
+            id: 'b1-2', level: 'B1', category: 'Grammar', title: 'Present Perfect vs. Simple Past',
+            summary: 'Entenda quando usar "have done" para experiências e atualizações recentes.',
+            examples: [
+              { en: "I've already sent you the updated report.", pt: "Eu já enviei para você o relatório atualizado." },
+              { en: "Have you ever worked with remote teams?", pt: "Você já trabalhou com equipes remotas?" }
+            ],
+            tip: 'Se você mencionar um tempo específico no passado (yesterday, in 2022), use Simple Past.',
+            unlocked: false,
+            exercise: {
+              type: 'error_spot',
+              question: 'Identifique o erro gramatical na frase: "I have sent the email yesterday morning."',
+              options: [
+                'Deveria ser "I sent the email yesterday morning."',
+                'Deveria ser "I send the email yesterday morning."',
+                'Deveria ser "I have send the email yesterday morning."'
+              ],
+              correct: 0,
+              explanation: 'Como há "yesterday morning" (tempo definido no passado), não usamos Present Perfect, e sim Simple Past ("sent").'
+            }
+          },
+
+          // B2
+          {
+            id: 'b2-1', level: 'B2', category: 'Reading', title: 'Technical Troubleshooting Emails',
+            summary: 'Escreva e compreenda e-mails de suporte técnico com clareza e empatia.',
+            examples: [
+              { en: "We are actively looking into this issue and will keep you posted.", pt: "Estamos investigando ativamente este problema e manteremos você informado." },
+              { en: "As a workaround, please clear your browser cache.", pt: "Como solução alternativa, por favor limpe o cache do navegador." }
+            ],
+            tip: '"Keep you posted" e "workaround" são expressões de ouro no suporte bilíngue sênior.',
+            unlocked: true,
+            exercise: {
+              type: 'multiple_choice',
+              question: 'No contexto de TI, o que significa "workaround"?',
+              options: ['Uma solução alternativa/paliativa temporária', 'Um erro crítico no servidor', 'Uma atualização automática do sistema'],
+              correct: 0,
+              explanation: 'Um "workaround" é uma forma alternativa de contornar um problema até que a correção definitiva fique pronta.'
+            }
+          },
+          {
+            id: 'b2-2', level: 'B2', category: 'Daily Expressions', title: 'Idioms para Reuniões e Negócios',
+            summary: 'Domine expressões idiomáticas usadas diariamente por americanos no trabalho.',
+            examples: [
+              { en: "Let's touch base later this week.", pt: "Vamos conversar rapidamente / alinhar mais tarde esta semana." },
+              { en: "We are all on the same page.", pt: "Estamos todos alinhados / pensando da mesma forma." }
+            ],
+            tip: 'Use "touch base" para propor um alinhamento rápido sem parecer formal demais.',
+            unlocked: false,
+            exercise: {
+              type: 'fill_blank',
+              question: 'Complete a expressão idiomática que significa "estar alinhado":',
+              sentence: "Before we start, let's make sure we're on the same ___.",
+              answer: 'page',
+              explanation: '"On the same page" é uma das expressões mais usadas em reuniões em inglês.'
+            }
+          },
+
+          // C1
+          {
+            id: 'c1-1', level: 'C1', category: 'Speaking', title: 'Leadership & Diplomatic Feedback',
+            summary: 'Dê feedbacks construtivos e discorde de decisões de forma polida e estratégica.',
+            examples: [
+              { en: "I see where you're coming from, though we might consider another approach.", pt: "Eu entendo seu ponto de vista, embora possamos considerar outra abordagem." },
+              { en: "To be candid, this timeline feels rather ambitious.", pt: "Para ser franco, este prazo parece um tanto ambicioso." }
+            ],
+            tip: 'Substituir "I disagree" por "I see your point, however..." mantém a conversa produtiva.',
+            unlocked: true,
+            exercise: {
+              type: 'multiple_choice',
+              question: 'Qual frase soa mais diplomática em uma reunião executiva?',
+              options: [
+                "That idea won't work at all.",
+                "You are completely wrong about the budget.",
+                "I appreciate the idea, though we may face some budget constraints."
+              ],
+              correct: 2,
+              explanation: 'Reconhecer a ideia antes de apresentar uma restrição é marca de fluência avançada (C1).'
+            }
+          },
+          {
+            id: 'c1-2', level: 'C1', category: 'Grammar', title: 'Inversion for Emphasis',
+            summary: 'Use inversão sintática para dar impacto em apresentações e relatórios.',
+            examples: [
+              { en: "Rarely have we seen such rapid adoption.", pt: "Raramente vimos uma adoção tão rápida." },
+              { en: "Not only did it reduce costs, but it also improved latency.", pt: "Não só reduziu custos, como também melhorou a latência." }
+            ],
+            tip: 'Quando frases começam com advérbios negativos (Rarely, Never, Not only), o auxiliar vem antes do sujeito.',
+            unlocked: false,
+            exercise: {
+              type: 'error_spot',
+              question: 'Qual das opções apresenta a inversão correta?',
+              options: [
+                'Never I have experienced such downtime.',
+                'Never have I experienced such downtime.',
+                'Never experienced I such downtime.'
+              ],
+              correct: 1,
+              explanation: 'Após "Never" no início da frase, inverte-se auxiliar + sujeito: "Never have I experienced...".'
+            }
+          },
+
+          // C2
+          {
+            id: 'c2-1', level: 'C2', category: 'Reading', title: 'Nuance, Tone & Executive Rhetoric',
+            summary: 'Domine vocabulário preciso, subentendidos e comunicação de altíssimo nível.',
+            examples: [
+              { en: "The proposal warrants careful scrutiny before we greenlight it.", pt: "A proposta merece uma análise minuciosa antes de aprovarmos." },
+              { en: "We must mitigate unforeseen contingencies seamlessly.", pt: "Devemos mitigar contingências imprevistas de forma fluida." }
+            ],
+            tip: 'No nível C2, a precisão lexical ("scrutiny" em vez de "check") eleva drasticamente a autoridade do discurso.',
+            unlocked: true,
+            exercise: {
+              type: 'vocabulary',
+              question: 'O que significa "to greenlight a project" em um contexto executivo?',
+              options: ['Dar permissão/aprovar oficialmente o início', 'Arquivar o projeto por falta de verba', 'Adiar a entrega para o próximo trimestre'],
+              correct: 0,
+              explanation: '"Greenlight" (luz verde) significa aprovar formalmente para seguir adiante.'
+            }
+          },
+          {
+            id: 'c2-2', level: 'C2', category: 'Practice', title: 'High-Stakes Negotiation Phrasing',
+            summary: 'Pratique traduções e formulações sutis para negociações internacionais.',
+            examples: [
+              { en: "Should you commit to a two-year term, we can revisit the pricing tier.", pt: "Caso vocês se comprometam com um contrato de dois anos, podemos rever a faixa de preço." }
+            ],
+            tip: 'Usar "Should you..." no lugar de "If you..." confere um tom formal e refinado.',
+            unlocked: false,
+            exercise: {
+              type: 'translation',
+              question: 'Traduza o sentido da expressão "To be on the same wavelength":',
+              accepted: ['estar na mesma sintonia', 'mesma sintonia', 'pensar da mesma forma', 'estar alinhado'],
+              explanation: '"On the same wavelength" literalmente é "no mesmo comprimento de onda" → estar na mesma sintonia.'
+            }
+          }
+        ]
+      };
+    }
+
+    let state = loadState();
+    let activeLevelId = null;
+    let activeLessonId = null;
+    let selectedWordOrder = [];
+    let selectedChoiceIndex = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        if (!parsed.lessons || !parsed.students) return getDefaultState();
+        return parsed;
+      } catch (e) {
+        return getDefaultState();
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function resetDemoData() {
+      state = getDefaultState();
+      saveState();
+      activeLevelId = null;
+      activeLessonId = null;
+      renderAll();
+      showToast('Dados de demonstração restaurados!', 'info');
+    }
+
+    // ==================== SPEECH (AUDIO) ====================
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Seu navegador não suporta reprodução de áudio.', 'error');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      utter.rate = 0.92;
+      window.speechSynthesis.speak(utter);
+    }
+
+    // ==================== TOASTS ====================
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        success: 'bg-emerald-950/95 border-emerald-500/50 text-emerald-200',
+        error: 'bg-rose-950/95 border-rose-500/50 text-rose-200',
+        info: 'bg-navy-900/95 border-brand-cyan/50 text-sky-200'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto border rounded-xl px-4 py-3 text-sm font-medium shadow-xl fade-in ${colors[type] || colors.info}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 250);
+      }, 3200);
+    }
+
+    // ==================== NAVIGATION ====================
+    function switchView(view) {
+      state.currentView = view;
+      saveState();
+      const studentSec = document.getElementById('view-student');
+      const adminSec = document.getElementById('view-admin');
+      const btnStudent = document.getElementById('btn-view-student');
+      const btnAdmin = document.getElementById('btn-view-admin');
+
+      if (view === 'student') {
+        studentSec.classList.remove('hidden');
+        adminSec.classList.add('hidden');
+        btnStudent.className = 'flex-1 md:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 bg-brand-orange text-white shadow';
+        btnAdmin.className = 'flex-1 md:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-slate-300 hover:text-white';
+      } else {
+        studentSec.classList.add('hidden');
+        adminSec.classList.remove('hidden');
+        btnAdmin.className = 'flex-1 md:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 bg-brand-cyan text-navy-950 shadow';
+        btnStudent.className = 'flex-1 md:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-slate-300 hover:text-white';
+        renderAdmin();
+      }
+    }
+
+    function navigateHome() {
+      switchView('student');
+      setStudentTab('dashboard');
+      backToLevels();
+    }
+
+    function setStudentTab(tab) {
+      const dash = document.getElementById('student-dashboard-content');
+      const hist = document.getElementById('student-history-content');
+      const lvl = document.getElementById('student-level-content');
+      const les = document.getElementById('student-lesson-content');
+      const btnDash = document.getElementById('tab-student-dashboard');
+      const btnHist = document.getElementById('tab-student-history');
+
+      lvl.classList.add('hidden');
+      les.classList.add('hidden');
+
+      if (tab === 'dashboard') {
+        dash.classList.remove('hidden');
+        hist.classList.add('hidden');
+        btnDash.className = 'px-4 py-2 rounded-xl text-sm font-semibold bg-navy-800 text-white border border-brand-cyan/40 transition';
+        btnHist.className = 'px-4 py-2 rounded-xl text-sm font-semibold bg-navy-900 text-slate-400 hover:text-white border border-navy-700 transition flex items-center gap-2';
+        renderStudentDashboard();
+      } else {
+        dash.classList.add('hidden');
+        hist.classList.remove('hidden');
+        btnHist.className = 'px-4 py-2 rounded-xl text-sm font-semibold bg-navy-800 text-white border border-brand-cyan/40 transition flex items-center gap-2';
+        btnDash.className = 'px-4 py-2 rounded-xl text-sm font-semibold bg-navy-900 text-slate-400 hover:text-white border border-navy-700 transition';
+        renderHistory();
+      }
+    }
+
+    function backToLevels() {
+      activeLevelId = null;
+      activeLessonId = null;
+      document.getElementById('student-level-content').classList.add('hidden');
+      document.getElementById('student-lesson-content').classList.add('hidden');
+      document.getElementById('student-dashboard-content').classList.remove('hidden');
+      renderStudentDashboard();
+    }
+
+    function backToLevelDetail() {
+      activeLessonId = null;
+      document.getElementById('student-lesson-content').classList.add('hidden');
+      if (activeLevelId) openLevel(activeLevelId);
+      else backToLevels();
+    }
+
+    // ==================== STUDENT RENDERING ====================
+    function renderStudentDashboard() {
+      const total = state.lessons.length;
+      const done = Object.keys(state.completedLessons).filter(id => state.lessons.some(l => l.id === id)).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      const xp = done * 100;
+
+      document.getElementById('stat-overall-pct').textContent = `${pct}%`;
+      document.getElementById('stat-overall-label').textContent = `${pct}% concluído`;
+      document.getElementById('stat-overall-bar').style.width = `${pct}%`;
+      document.getElementById('stat-completed-count').textContent = `${done}/${total}`;
+      document.getElementById('stat-xp').textContent = `${xp} XP`;
+      document.getElementById('history-badge').textContent = state.history.length;
+
+      const grid = document.getElementById('cefr-grid');
+      grid.innerHTML = LEVELS.map(lvl => {
+        const lessons = state.lessons.filter(l => l.level === lvl.id);
+        const lDone = lessons.filter(l => state.completedLessons[l.id] !== undefined).length;
+        const lTotal = lessons.length;
+        const lPct = lTotal ? Math.round((lDone / lTotal) * 100) : 0;
+        const hasUnlocked = lessons.some(l => l.unlocked);
+
+        return `
+          <button onclick="openLevel('${lvl.id}')" class="glass-card rounded-2xl p-5 text-left hover:border-brand-cyan/60 transition group flex flex-col justify-between h-full">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-3 py-1 rounded-lg bg-gradient-to-r ${lvl.color} text-navy-950 font-extrabold text-sm shadow">
+                  ${lvl.id}
+                </span>
+                ${hasUnlocked
+                  ? `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Liberado</span>`
+                  : `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-700/60 text-slate-300 border border-slate-600">🔒 Bloqueado</span>`
+                }
+              </div>
+              <h3 class="text-lg font-bold text-white group-hover:text-brand-cyanLight transition">${lvl.name}</h3>
+              <p class="text-xs font-medium text-brand-orangeLight mb-2">${lvl.pt}</p>
+              <p class="text-xs text-slate-400 leading-relaxed">${lvl.desc}</p>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-navy-700/70">
+              <div class="flex justify-between text-xs mb-1.5">
+                <span class="text-slate-400">${lDone}/${lTotal} lições concluídas</span>
+                <span class="font-bold text-white">${lPct}%</span>
+              </div>
+              <div class="w-full h-2 bg-navy-950 rounded-full overflow-hidden border border-navy-700">
+                <div class="h-full bg-gradient-to-r ${lvl.color} rounded-full transition-all duration-500" style="width: ${lPct}%"></div>
+              </div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function openLevel(levelId) {
+      activeLevelId = levelId;
+      const lvl = LEVELS.find(x => x.id === levelId);
+      const lessons = state.lessons.filter(l => l.level === levelId);
+      const done = lessons.filter(l => state.completedLessons[l.id] !== undefined).length;
+      const pct = lessons.length ? Math.round((done / lessons.length) * 100) : 0;
+
+      document.getElementById('student-dashboard-content').classList.add('hidden');
+      document.getElementById('student-history-content').classList.add('hidden');
+      document.getElementById('student-lesson-content').classList.add('hidden');
+      document.getElementById('student-level-content').classList.remove('hidden');
+
+      document.getElementById('level-detail-badge').textContent = `Nível ${lvl.id} • ${lvl.pt}`;
+      document.getElementById('level-detail-title').textContent = `${lvl.id} – ${lvl.name}`;
+      document.getElementById('level-detail-desc').textContent = lvl.desc;
+      document.getElementById('level-detail-pct').textContent = `${pct}%`;
+      document.getElementById('level-detail-bar').style.width = `${pct}%`;
+
+      const list = document.getElementById('lessons-list');
+      list.innerHTML = lessons.map((lesson, idx) => {
+        const cat = CATEGORY_META[lesson.category] || CATEGORY_META['Practice'];
+        const isDone = state.completedLessons[lesson.id] !== undefined;
+        const score = state.completedLessons[lesson.id];
+        const isLocked = !lesson.unlocked && !isDone;
+
+        let statusBadge = `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-brand-cyan/15 text-brand-cyanLight border border-brand-cyan/30">Pendente</span>`;
+        if (isDone) statusBadge = `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">✓ Concluída (${score}%)</span>`;
+        if (isLocked) statusBadge = `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-navy-900 text-slate-400 border border-navy-700">🔒 Bloqueada</span>`;
+
+        return `
+          <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4 ${isLocked ? 'opacity-65' : 'hover:border-brand-orange/60 transition'}">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${cat.cls}">
+                  ${cat.icon} ${cat.label}
+                </span>
+                ${statusBadge}
+              </div>
+              <div class="text-[11px] text-slate-400 font-semibold uppercase tracking-wider">Lição ${idx + 1}</div>
+              <h3 class="text-base sm:text-lg font-bold text-white mt-0.5">${lesson.title}</h3>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed">${lesson.summary}</p>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-navy-700/70">
+              <span class="text-xs text-slate-400">${EXERCISE_TYPE_LABELS[lesson.exercise.type] || 'Exercício'}</span>
+              ${isLocked
+                ? `<span class="text-xs font-semibold text-slate-500">Conclua a anterior ou peça liberação</span>`
+                : `<button onclick="openLesson('${lesson.id}')" class="px-4 py-2 rounded-xl ${isDone ? 'bg-navy-800 hover:bg-navy-700 text-white' : 'bg-brand-orange hover:bg-brand-orangeLight text-white'} text-xs font-bold transition">
+                    ${isDone ? 'Revisar Lição' : 'Iniciar Lição →'}
+                  </button>`
+              }
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openLesson(lessonId) {
+      const lesson = state.lessons.find(l => l.id === lessonId);
+      if (!lesson) return;
+      activeLessonId = lesson.id;
+      activeLevelId = lesson.level;
+      selectedWordOrder = [];
+      selectedChoiceIndex = null;
+
+      document.getElementById('student-level-content').classList.add('hidden');
+      document.getElementById('student-lesson-content').classList.remove('hidden');
+
+      const cat = CATEGORY_META[lesson.category] || CATEGORY_META['Practice'];
+      const catEl = document.getElementById('lesson-view-category');
+      catEl.className = `text-xs font-semibold px-3 py-1 rounded-full border ${cat.cls}`;
+      catEl.textContent = `${cat.icon} ${lesson.category} (${cat.label})`;
+
+      document.getElementById('lesson-view-meta').textContent = `Nível ${lesson.level} • Micro-lição`;
+      document.getElementById('lesson-view-title').textContent = lesson.title;
+      document.getElementById('lesson-view-summary').textContent = lesson.summary;
+
+      const exContainer = document.getElementById('lesson-examples-container');
+      exContainer.innerHTML = (lesson.examples || []).map(ex => `
+        <div class="bg-navy-900/90 border border-navy-700 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="text-sm sm:text-base font-semibold text-white">"${ex.en}"</div>
+            <div class="text-xs sm:text-sm text-slate-400 mt-0.5">${ex.pt}</div>
+          </div>
+          <button onclick="speakText('${ex.en.replace(/'/g, "\\'")}')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-brand-cyan/15 hover:bg-brand-cyan/25 text-brand-cyanLight border border-brand-cyan/30 text-xs font-semibold shrink-0 self-start sm:self-auto transition">
+            🔊 Ouvir
+          </button>
+        </div>
+      `).join('');
+
+      document.getElementById('lesson-tip-text').innerHTML = `<strong class="text-amber-300">Dica do Jay:</strong> ${lesson.tip || 'Pratique lendo as frases em voz alta!'}`;
+
+      // Reset exercise UI
+      document.getElementById('exercise-feedback').classList.add('hidden');
+      document.getElementById('btn-submit-exercise').classList.remove('hidden');
+      document.getElementById('btn-next-lesson').classList.add('hidden');
+      renderExercise(lesson.exercise);
+    }
+
+    function renderExercise(ex) {
+      document.getElementById('exercise-type-label').textContent = EXERCISE_TYPE_LABELS[ex.type] || 'Exercício Prático';
+      const area = document.getElementById('exercise-prompt-area');
+
+      if (ex.type === 'multiple_choice' || ex.type === 'vocabulary' || ex.type === 'error_spot') {
+        area.innerHTML = `
+          <p class="text-base font-semibold text-white">${ex.question}</p>
+          <div class="grid grid-cols-1 gap-2.5 mt-3">
+            ${ex.options.map((opt, idx) => `
+              <button type="button" onclick="selectChoice(${idx})" id="choice-btn-${idx}" class="text-left px-4 py-3.5 rounded-xl bg-navy-900 border border-navy-700 hover:border-brand-cyan text-sm text-slate-200 transition flex items-center gap-3">
+                <span class="w-6 h-6 rounded-full border border-slate-500 flex items-center justify-center text-xs font-bold shrink-0">${String.fromCharCode(65 + idx)}</span>
+                <span>${opt}</span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+      } else if (ex.type === 'fill_blank') {
+        area.innerHTML = `
+          <p class="text-base font-semibold text-white">${ex.question}</p>
+          <div class="bg-navy-900 border border-navy-700 rounded-xl p-4 text-base text-brand-cyanLight font-medium">${ex.sentence}</div>
+          <input id="fill-blank-input" type="text" placeholder="Digite a palavra que completa a lacuna..." class="w-full bg-navy-950 border border-navy-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-orange" />
+        `;
+      } else if (ex.type === 'translation') {
+        area.innerHTML = `
+          <p class="text-base font-semibold text-white">${ex.question}</p>
+          <input id="translation-input" type="text" placeholder="Digite sua tradução em português..." class="w-full bg-navy-950 border border-navy-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-orange" />
+        `;
+      } else if (ex.type === 'word_order') {
+        area.innerHTML = `
+          <p class="text-base font-semibold text-white">${ex.question}</p>
+          <div class="text-xs text-slate-400">Frase montada (clique em uma palavra para remover):</div>
+          <div id="word-order-result" class="min-h-[52px] bg-navy-950 border border-dashed border-brand-cyan/50 rounded-xl p-3 flex flex-wrap gap-2 items-center">
+            <span class="text-xs text-slate-500">Clique nas palavras abaixo...</span>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-1">
+            ${ex.words.map((w, idx) => `
+              <button type="button" id="word-bank-${idx}" onclick="toggleWord(${idx}, '${w.replace(/'/g, "\\'")}')" class="word-chip px-4 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-600 text-sm font-semibold text-white">
+                ${w}
+              </button>
+            `).join('')}
+          </div>
+        `;
+      }
+    }
+
+    function selectChoice(idx) {
+      selectedChoiceIndex = idx;
+      const lesson = state.lessons.find(l => l.id === activeLessonId);
+      lesson.exercise.options.forEach((_, i) => {
+        const btn = document.getElementById(`choice-btn-${i}`);
+        if (!btn) return;
+        if (i === idx) {
+          btn.className = 'text-left px-4 py-3.5 rounded-xl bg-brand-cyan/20 border-2 border-brand-cyan text-sm text-white font-semibold transition flex items-center gap-3';
+        } else {
+          btn.className = 'text-left px-4 py-3.5 rounded-xl bg-navy-900 border border-navy-700 hover:border-brand-cyan text-sm text-slate-200 transition flex items-center gap-3';
+        }
+      });
+    }
+
+    function toggleWord(idx, word) {
+      const exists = selectedWordOrder.find(x => x.idx === idx);
+      const bankBtn = document.getElementById(`word-bank-${idx}`);
+      if (exists) {
+        selectedWordOrder = selectedWordOrder.filter(x => x.idx !== idx);
+        bankBtn.classList.remove('opacity-30', 'pointer-events-none');
+      } else {
+        selectedWordOrder.push({ idx, word });
+        bankBtn.classList.add('opacity-30', 'pointer-events-none');
+      }
+      renderWordOrderResult();
+    }
+
+    function renderWordOrderResult() {
+      const box = document.getElementById('word-order-result');
+      if (!selectedWordOrder.length) {
+        box.innerHTML = `<span class="text-xs text-slate-500">Clique nas palavras abaixo...</span>`;
+        return;
+      }
+      box.innerHTML = selectedWordOrder.map(item => `
+        <button type="button" onclick="toggleWord(${item.idx}, '${item.word.replace(/'/g, "\\'")}')" class="word-chip px-3.5 py-1.5 rounded-lg bg-brand-orange/25 border border-brand-orange text-sm font-semibold text-white">
+          ${item.word}
+        </button>
+      `).join('');
+    }
+
+    function submitExercise() {
+      const lesson = state.lessons.find(l => l.id === activeLessonId);
+      const ex = lesson.exercise;
+      let isCorrect = false;
+
+      if (ex.type === 'multiple_choice' || ex.type === 'vocabulary' || ex.type === 'error_spot') {
+        if (selectedChoiceIndex === null) {
+          showToast('Selecione uma alternativa antes de verificar.', 'error');
+          return;
+        }
+        isCorrect = selectedChoiceIndex === ex.correct;
+      } else if (ex.type === 'fill_blank') {
+        const val = (document.getElementById('fill-blank-input').value || '').trim().toLowerCase();
+        if (!val) {
+          showToast('Digite sua resposta na caixa de texto.', 'error');
+          return;
+        }
+        isCorrect = val === ex.answer.toLowerCase();
+      } else if (ex.type === 'translation') {
+        const val = (document.getElementById('translation-input').value || '').trim().toLowerCase().replace(/[?.!]/g, '');
+        if (!val) {
+          showToast('Digite sua tradução antes de verificar.', 'error');
+          return;
+        }
+        isCorrect = ex.accepted.some(acc => val.includes(acc.toLowerCase()) || acc.toLowerCase().includes(val));
+      } else if (ex.type === 'word_order') {
+        if (!selectedWordOrder.length) {
+          showToast('Clique nas palavras para montar a frase.', 'error');
+          return;
+        }
+        const built = selectedWordOrder.map(x => x.word).join(' ').trim();
+        isCorrect = built.toLowerCase() === ex.correctSentence.toLowerCase();
+      }
+
+      const score = isCorrect ? 100 : 60;
+      const fb = document.getElementById('exercise-feedback');
+      fb.classList.remove('hidden');
+
+      if (isCorrect) {
+        fb.className = 'rounded-xl p-4 text-sm font-medium border bg-emerald-500/15 border-emerald-500/40 text-emerald-200';
+        fb.innerHTML = `<div class="font-bold text-emerald-300 mb-1">🎉 Excelente! Resposta correta! (100%)</div><div>${ex.explanation}</div>`;
+        showToast('Lição concluída com 100%! Próxima unidade liberada.', 'success');
+      } else {
+        fb.className = 'rounded-xl p-4 text-sm font-medium border bg-amber-500/15 border-amber-500/40 text-amber-200';
+        fb.innerHTML = `<div class="font-bold text-amber-300 mb-1">Quase lá! Pontuação registrada: 60%</div><div>${ex.explanation}</div>`;
+        showToast('Atividade registrada! Veja a explicação e avance.', 'info');
+      }
+
+      // Record completion & unlock next lesson in same level
+      state.completedLessons[lesson.id] = Math.max(state.completedLessons[lesson.id] || 0, score);
+      state.history.unshift({
+        lessonId: lesson.id,
+        title: lesson.title,
+        level: lesson.level,
+        category: lesson.category,
+        score,
+        date: new Date().toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })
+      });
+
+      const levelLessons = state.lessons.filter(l => l.level === lesson.level);
+      const currentIdx = levelLessons.findIndex(l => l.id === lesson.id);
+      if (currentIdx >= 0 && currentIdx + 1 < levelLessons.length) {
+        levelLessons[currentIdx + 1].unlocked = true;
+      }
+
+      saveState();
+      document.getElementById('history-badge').textContent = state.history.length;
+      document.getElementById('btn-next-lesson').classList.remove('hidden');
+    }
+
+    function goToNextLesson() {
+      const levelLessons = state.lessons.filter(l => l.level === activeLevelId);
+      const idx = levelLessons.findIndex(l => l.id === activeLessonId);
+      if (idx >= 0 && idx + 1 < levelLessons.length) {
+        openLesson(levelLessons[idx + 1].id);
+      } else {
+        showToast(`Parabéns! Você concluiu todas as lições do nível ${activeLevelId}!`, 'success');
+        backToLevelDetail();
+      }
+    }
+
+    function renderHistory() {
+      const container = document.getElementById('history-table-container');
+      if (!state.history.length) {
+        container.innerHTML = `<div class="text-center py-10 text-sm text-slate-400">Nenhuma atividade concluída ainda. Inicie uma lição nas trilhas CEFR!</div>`;
+        return;
+      }
+      container.innerHTML = `
+        <table class="w-full text-left border-collapse min-w-[600px]">
+          <thead>
+            <tr class="border-b border-navy-700 text-[11px] uppercase tracking-wider text-slate-400">
+              <th class="py-3 px-3">Data/Hora</th>
+              <th class="py-3 px-3">Nível</th>
+              <th class="py-3 px-3">Lição</th>
+              <th class="py-3 px-3">Categoria</th>
+              <th class="py-3 px-3 text-right">Pontuação</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-navy-700/60 text-sm">
+            ${state.history.map(h => `
+              <tr class="hover:bg-navy-800/40">
+                <td class="py-3 px-3 text-slate-400 text-xs">${h.date}</td>
+                <td class="py-3 px-3"><span class="px-2 py-0.5 rounded bg-brand-cyan/15 text-brand-cyanLight text-xs font-bold">${h.level}</span></td>
+                <td class="py-3 px-3 text-white font-medium">${h.title}</td>
+                <td class="py-3 px-3 text-slate-300 text-xs">${h.category}</td>
+                <td class="py-3 px-3 text-right font-bold ${h.score >= 80 ? 'text-emerald-400' : 'text-amber-400'}">${h.score}%</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    // ==================== ADMIN RENDERING ====================
+    function renderAdmin() {
+      const totalStudents = state.students.length;
+      const avg = totalStudents ? Math.round(state.students.reduce((s, x) => s + x.avgScore, 0) / totalStudents) : 0;
+      const unlockedCount = state.lessons.filter(l => l.unlocked).length;
+
+      document.getElementById('admin-stat-students').textContent = totalStudents;
+      document.getElementById('admin-stat-avg').textContent = `${avg}%`;
+      document.getElementById('admin-stat-lessons').textContent = state.lessons.length;
+      document.getElementById('admin-stat-unlocked').textContent = `${unlockedCount}/${state.lessons.length}`;
+
+      // Students table
+      const stBody = document.getElementById('admin-students-tbody');
+      stBody.innerHTML = state.students.map(s => `
+        <tr class="hover:bg-navy-800/40">
+          <td class="py-3.5 px-3">
+            <div class="font-semibold text-white">${s.name}</div>
+            <div class="text-xs text-slate-400">${s.email}</div>
+          </td>
+          <td class="py-3.5 px-3">
+            <select onchange="updateStudentLevel('${s.id}', this.value)" class="bg-navy-950 border border-navy-700 rounded-lg px-2.5 py-1 text-xs font-semibold text-brand-cyanLight focus:outline-none focus:border-brand-cyan">
+              ${LEVELS.map(l => `<option value="${l.id}" ${s.level === l.id ? 'selected' : ''}>${l.id} – ${l.name}</option>`).join('')}
+            </select>
+          </td>
+          <td class="py-3.5 px-3 w-48">
+            <div class="flex items-center gap-2">
+              <div class="flex-1 h-2 bg-navy-950 rounded-full overflow-hidden border border-navy-700">
+                <div class="h-full bg-brand-cyan rounded-full" style="width:${s.progress}%"></div>
+              </div>
+              <span class="text-xs font-semibold text-slate-300 w-9 text-right">${s.progress}%</span>
+            </div>
+          </td>
+          <td class="py-3.5 px-3 font-bold ${s.avgScore >= 85 ? 'text-emerald-400' : 'text-amber-400'}">${s.avgScore}%</td>
+          <td class="py-3.5 px-3 text-right">
+            <button onclick="viewStudentDetail('${s.id}')" class="px-3 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 text-xs font-semibold text-white border border-navy-600 transition">
+              Ver Progresso
+            </button>
+          </td>
+        </tr>
+      `).join('');
+
+      renderAdminLessons();
+    }
+
+    function renderAdminLessons() {
+      const filter = document.getElementById('admin-level-filter').value;
+      const lessons = filter === 'ALL' ? state.lessons : state.lessons.filter(l => l.level === filter);
+      const tbody = document.getElementById('admin-lessons-tbody');
+
+      tbody.innerHTML = lessons.map(l => {
+        const cat = CATEGORY_META[l.category] || CATEGORY_META['Practice'];
+        return `
+          <tr class="hover:bg-navy-800/40">
+            <td class="py-3 px-3"><span class="px-2 py-0.5 rounded bg-navy-900 border border-navy-700 text-xs font-bold text-white">${l.level}</span></td>
+            <td class="py-3 px-3">
+              <div class="font-semibold text-white">${l.title}</div>
+              <div class="text-xs text-slate-400 line-clamp-1">${l.summary}</div>
+            </td>
+            <td class="py-3 px-3"><span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border ${cat.cls}">${cat.icon} ${cat.label}</span></td>
+            <td class="py-3 px-3 text-xs text-slate-300">${EXERCISE_TYPE_LABELS[l.exercise.type] || l.exercise.type}</td>
+            <td class="py-3 px-3">
+              ${l.unlocked
+                ? `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Liberada</span>`
+                : `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30">Bloqueada</span>`
+              }
+            </td>
+            <td class="py-3 px-3 text-right">
+              <button onclick="toggleLessonLock('${l.id}')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${l.unlocked ? 'bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30' : 'bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30'}">
+                ${l.unlocked ? 'Bloquear' : 'Liberar'}
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function updateStudentLevel(studentId, newLevel) {
+      const s = state.students.find(x => x.id === studentId);
+      if (!s) return;
+      s.level = newLevel;
+      saveState();
+      showToast(`Nível de ${s.name} atualizado para ${newLevel}.`, 'success');
+    }
+
+    function toggleLessonLock(lessonId) {
+      const l = state.lessons.find(x => x.id === lessonId);
+      if (!l) return;
+      l.unlocked = !l.unlocked;
+      saveState();
+      renderAdmin();
+      showToast(`Lição "${l.title}" ${l.unlocked ? 'liberada' : 'bloqueada'}!`, 'info');
+    }
+
+    function viewStudentDetail(studentId) {
+      const s = state.students.find(x => x.id === studentId);
+      if (!s) return;
+      document.getElementById('student-detail-body').innerHTML = `
+        <div class="bg-navy-900 border border-navy-700 rounded-xl p-4 space-y-2">
+          <div class="text-lg font-bold text-white">${s.name}</div>
+          <div class="text-xs text-slate-400">${s.email}</div>
+          <div class="pt-2 flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-lg bg-brand-cyan/20 text-brand-cyanLight text-xs font-bold">Nível Atual: ${s.level}</span>
+            <span class="px-2.5 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold">Média: ${s.avgScore}%</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3 text-center">
+          <div class="bg-navy-950 border border-navy-700 rounded-xl p-3">
+            <div class="text-xl font-extrabold text-brand-orangeLight">${s.progress}%</div>
+            <div class="text-xs text-slate-400">Conclusão do nível</div>
+          </div>
+          <div class="bg-navy-950 border border-navy-700 rounded-xl p-3">
+            <div class="text-xl font-extrabold text-white">${s.completedCount}</div>
+            <div class="text-xs text-slate-400">Lições concluídas</div>
+          </div>
+        </div>
+      `;
+      openModal('modal-student-detail');
+    }
+
+    // ==================== MODALS ====================
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function handleAddStudent(e) {
+      e.preventDefault();
+      const name = document.getElementById('new-student-name').value.trim();
+      const email = document.getElementById('new-student-email').value.trim();
+      const level = document.getElementById('new-student-level').value;
+      if (!name || !email) return;
+
+      state.students.unshift({
+        id: 's-' + Date.now(),
+        name,
+        email,
+        level,
+        progress: 0,
+        avgScore: 0,
+        completedCount: 0
+      });
+      saveState();
+      closeModal('modal-add-student');
+      e.target.reset();
+      renderAdmin();
+      showToast(`Aluno "${name}" cadastrado com sucesso!`, 'success');
+    }
+
+    function handleAddLesson(e) {
+      e.preventDefault();
+      const level = document.getElementById('new-lesson-level').value;
+      const category = document.getElementById('new-lesson-category').value;
+      const title = document.getElementById('new-lesson-title').value.trim();
+      const summary = document.getElementById('new-lesson-summary').value.trim();
+      const question = document.getElementById('new-lesson-question').value.trim();
+      const opt1 = document.getElementById('new-lesson-opt1').value.trim();
+      const opt2 = document.getElementById('new-lesson-opt2').value.trim();
+      const opt3 = document.getElementById('new-lesson-opt3').value.trim();
+      const correct = parseInt(document.getElementById('new-lesson-correct').value, 10);
+
+      state.lessons.push({
+        id: `${level.toLowerCase()}-${Date.now()}`,
+        level,
+        category,
+        title,
+        summary,
+        examples: [{ en: title, pt: 'Exemplo criado pelo professor.' }],
+        tip: 'Nova lição adicionada diretamente pelo Painel do Professor!',
+        unlocked: true,
+        exercise: {
+          type: 'multiple_choice',
+          question,
+          options: [opt1, opt2, opt3],
+          correct,
+          explanation: `A resposta correta é "${[opt1, opt2, opt3][correct]}".`
+        }
+      });
+
+      saveState();
+      closeModal('modal-add-lesson');
+      e.target.reset();
+      renderAdmin();
+      showToast(`Lição "${title}" criada e já liberada no nível ${level}!`, 'success');
+    }
+
+    function renderAll() {
+      renderStudentDashboard();
+      renderAdmin();
+      switchView(state.currentView || 'student');
+    }
+
+    window.addEventListener('DOMContentLoaded', renderAll);
+  </script>
+</body>
+</html>
