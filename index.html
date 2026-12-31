@@ -136,13 +136,13 @@
   <!-- Footer -->
   <footer class="border-t border-slate-300/20 mt-8 py-4 text-center text-xs text-muted-theme">
     <div class="max-w-7xl mx-auto px-4 flex flex-wrap items-center justify-between gap-2">
-      <span><strong>Jay Munhoz</strong> • American English & Tech (LMS Prototype v1.1)</span>
+      <span><strong>Jay Munhoz</strong> • American English & Tech (LMS Prototype v1.2)</span>
       <span>Dados salvos localmente no navegador (<code class="opacity-80">localStorage</code>)</span>
     </div>
   </footer>
 
   <script>
-    const STORAGE_KEY = 'jay_lms_state_v2';
+    const STORAGE_KEY = 'jay_lms_state_v3';
     const THEME_KEY = 'jay_lms_theme';
 
     const DEFAULT_TIPS = {
@@ -159,15 +159,15 @@
         "Preste atenção na pronúncia final de verbos regulares terminados em -ed."
       ],
       B1: [
-        "Em reuniões diárias (dailies) de TI, use: 'Yesterday I worked on...', 'Today I will...' e 'I have a blocker'.",
+        "Em reuniões corporativas, use: 'Yesterday I worked on...', 'Today I will...' e 'I have a question regarding...'.",
         "Substitua 'very' por adjetivos mais fortes: em vez de 'very good', use 'great' ou 'awesome'.",
         "Conecte suas ideias usando 'however', 'because', 'so' e 'although'.",
-        "Pratique explicar um problema técnico simples em inglês sem olhar o tradutor."
+        "Pratique explicar um problema simples do dia a dia em inglês sem olhar o tradutor."
       ],
       B2: [
-        "Para soar mais natural, comece a incorporar phrasal verbs no trabalho: figure out, follow up, look into.",
-        "Em suporte técnico bilíngue, mantenha o tom calmo e claro: 'Let's troubleshoot this step by step'.",
-        "Ao assistir séries ou vídeos técnicos, mude a legenda do português para o inglês.",
+        "Para soar mais natural em reuniões, use phrasal verbs: figure out, follow up, look into e bring up.",
+        "Ao resolver problemas com clientes ou colegas, mantenha o tom calmo: 'Let's walk through this step by step'.",
+        "Ao assistir vídeos ou apresentações, mude a legenda do português para o inglês.",
         "Treine responder perguntas de entrevista usando o método STAR (Situation, Task, Action, Result)."
       ],
       C1: [
@@ -179,10 +179,71 @@
       C2: [
         "Trabalhe concisão: dizer uma ideia complexa com menos palavras é marca registrada de fluência avançada.",
         "Adapte o registro (formal, consultivo, casual) automaticamente conforme o público da reunião.",
-        "Explore ironia sutil, metáforas e precisão lexical em negociações estratégicas.",
-        "Grave a si mesmo apresentando um tópico técnico e analise o ritmo e as pausas naturais."
+        "Explore diplomacia e precisão lexical em negociações estratégicas.",
+        "Grave a si mesmo apresentando um tópico e analise o ritmo e as pausas naturais."
       ]
     };
+
+    function getIllustrationSVG(type) {
+      const svgs = {
+        intro: `
+          <svg viewBox="0 0 280 120" class="w-full h-28 rounded-xl bg-slate-900/90 border border-slate-700/50">
+            <rect width="280" height="120" fill="#0f1f36" rx="10"/>
+            <circle cx="80" cy="54" r="20" fill="#38bdf8" opacity="0.9"/>
+            <path d="M52 102c0-15 12-26 28-26s28 11 28 26" fill="#0284c7"/>
+            <rect x="122" y="28" width="128" height="44" rx="10" fill="#1e3a5f" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="136" y="48" fill="#f8fafc" font-size="11" font-family="sans-serif" font-weight="bold">Hello! I am Jay.</text>
+            <text x="136" y="62" fill="#93c5fd" font-size="9.5" font-family="sans-serif">Nice to meet you!</text>
+            <circle cx="234" cy="94" r="10" fill="#f59e0b"/>
+            <text x="230" y="98" fill="#0f172a" font-size="11" font-family="sans-serif" font-weight="bold">!</text>
+          </svg>`,
+        meeting: `
+          <svg viewBox="0 0 280 120" class="w-full h-28 rounded-xl bg-slate-900/90 border border-slate-700/50">
+            <rect width="280" height="120" fill="#0f1f36" rx="10"/>
+            <rect x="28" y="22" width="102" height="58" rx="8" fill="#1e3352" stroke="#38bdf8" stroke-width="1.5"/>
+            <rect x="150" y="22" width="102" height="58" rx="8" fill="#1e3352" stroke="#f59e0b" stroke-width="1.5"/>
+            <circle cx="79" cy="44" r="11" fill="#38bdf8"/>
+            <path d="M62 72c0-9 8-15 17-15s17 6 17 15" fill="#0284c7"/>
+            <circle cx="201" cy="44" r="11" fill="#f59e0b"/>
+            <path d="M184 72c0-9 8-15 17-15s17 6 17 15" fill="#d97706"/>
+            <rect x="64" y="92" width="152" height="16" rx="8" fill="#0c4a6e"/>
+            <text x="140" y="103" text-anchor="middle" fill="#e0f2fe" font-size="8.5" font-family="sans-serif" font-weight="bold">BUSINESS MEETING • ALIGNMENT</text>
+          </svg>`,
+        problem: `
+          <svg viewBox="0 0 280 120" class="w-full h-28 rounded-xl bg-slate-900/90 border border-slate-700/50">
+            <rect width="280" height="120" fill="#0f1f36" rx="10"/>
+            <circle cx="66" cy="60" r="24" fill="#1e3352" stroke="#f59e0b" stroke-width="2"/>
+            <text x="66" y="65" text-anchor="middle" fill="#f59e0b" font-size="20" font-family="sans-serif" font-weight="bold">?</text>
+            <path d="M100 60h42" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="4 3"/>
+            <polygon points="142,54 154,60 142,66" fill="#38bdf8"/>
+            <rect x="164" y="34" width="90" height="52" rx="10" fill="#064e3b" stroke="#34d399" stroke-width="1.5"/>
+            <text x="209" y="56" text-anchor="middle" fill="#d1fae5" font-size="10" font-family="sans-serif" font-weight="bold">ACTION PLAN</text>
+            <text x="209" y="71" text-anchor="middle" fill="#6ee7b7" font-size="9" font-family="sans-serif">Step by step ✓</text>
+          </svg>`,
+        travel: `
+          <svg viewBox="0 0 280 120" class="w-full h-28 rounded-xl bg-slate-900/90 border border-slate-700/50">
+            <rect width="280" height="120" fill="#0f1f36" rx="10"/>
+            <circle cx="220" cy="36" r="16" fill="#f59e0b" opacity="0.85"/>
+            <path d="M24 94c38-20 82-22 126-4s74 6 106-12" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 4"/>
+            <rect x="46" y="42" width="120" height="36" rx="8" fill="#1e3a5f" stroke="#38bdf8" stroke-width="1.2"/>
+            <text x="106" y="59" text-anchor="middle" fill="#f8fafc" font-size="10" font-family="sans-serif" font-weight="bold">DAILY & TRAVEL</text>
+            <text x="106" y="71" text-anchor="middle" fill="#93c5fd" font-size="8.5" font-family="sans-serif">Real-world English</text>
+          </svg>`,
+        executive: `
+          <svg viewBox="0 0 280 120" class="w-full h-28 rounded-xl bg-slate-900/90 border border-slate-700/50">
+            <rect width="280" height="120" fill="#0f1f36" rx="10"/>
+            <rect x="38" y="64" width="24" height="34" rx="4" fill="#0284c7"/>
+            <rect x="74" y="48" width="24" height="50" rx="4" fill="#38bdf8"/>
+            <rect x="110" y="30" width="24" height="68" rx="4" fill="#f59e0b"/>
+            <rect x="154" y="30" width="96" height="68" rx="8" fill="#1e3352" stroke="#94a3b8" stroke-width="1"/>
+            <text x="166" y="52" fill="#f8fafc" font-size="9.5" font-family="sans-serif" font-weight="bold">KEY INSIGHTS</text>
+            <rect x="166" y="62" width="66" height="5" rx="2" fill="#38bdf8"/>
+            <rect x="166" y="74" width="52" height="5" rx="2" fill="#f59e0b"/>
+            <rect x="166" y="86" width="40" height="5" rx="2" fill="#34d399"/>
+          </svg>`
+      };
+      return svgs[type] || svgs.meeting;
+    }
 
     const INITIAL_DATA = {
       activeStudentId: 'stu-1',
@@ -193,8 +254,8 @@
       levels: [
         { id: 'A1', name: 'Beginner', pt: 'Iniciante', color: 'emerald', desc: 'Fundamentos do inglês, apresentações, verbo to be e frases do dia a dia.' },
         { id: 'A2', name: 'Elementary', pt: 'Básico', color: 'sky', desc: 'Rotina, passado simples, conversas curtas e situações práticas de viagem.' },
-        { id: 'B1', name: 'Intermediate', pt: 'Intermediário', color: 'indigo', desc: 'Comunicação independente, inglês para trabalho, TI e reuniões diárias (dailies).' },
-        { id: 'B2', name: 'Upper-Intermediate', pt: 'Intermediário Superior', color: 'violet', desc: 'Argumentação, expressões idiomáticas, suporte técnico bilíngue e entrevistas.' },
+        { id: 'B1', name: 'Intermediate', pt: 'Intermediário', color: 'indigo', desc: 'Comunicação independente, inglês para trabalho, reuniões e resolução de problemas.' },
+        { id: 'B2', name: 'Upper-Intermediate', pt: 'Intermediário Superior', color: 'violet', desc: 'Argumentação, Business English, suporte bilíngue, reuniões e entrevistas.' },
         { id: 'C1', name: 'Advanced', pt: 'Avançado', color: 'amber', desc: 'Fluência natural, liderança em projetos globais, apresentações e escrita executiva.' },
         { id: 'C2', name: 'Proficiency', pt: 'Proficiência', color: 'rose', desc: 'Domínio completo de nuances, retórica avançada e negociações de alto nível.' }
       ],
@@ -203,14 +264,16 @@
           id: 'l-a1-1',
           levelId: 'A1',
           category: 'Grammar',
+          visualType: 'intro',
+          visualTip: "Estrutura: Sujeito + am/is/are + complemento",
           title: 'Verb To Be & Introductions',
           duration: '6 min',
           locked: false,
-          content: "Use am, is, are para se apresentar. Exemplo: I am Jay. You are my student. He is a developer.",
+          content: "Use am, is, are para se apresentar. Exemplo: I am Jay. You are my student. He is a manager.",
           audioText: "Hello! I am Jay, and I am your English teacher. Nice to meet you!",
           question: {
             type: 'choice',
-            prompt: "Complete corretamente: 'She ___ a bilingual support analyst.'",
+            prompt: "Complete corretamente: 'She ___ a project coordinator.'",
             options: ['am', 'is', 'are', 'be'],
             answer: 'is',
             explanation: "Para terceira pessoa do singular (he, she, it), usamos 'is'."
@@ -220,6 +283,8 @@
           id: 'l-a1-2',
           levelId: 'A1',
           category: 'Daily Expressions',
+          visualType: 'travel',
+          visualTip: "Gentileza abre portas: Thank you → You're welcome!",
           title: 'Greetings & Polite Phrases',
           duration: '5 min',
           locked: false,
@@ -237,6 +302,8 @@
           id: 'l-a2-1',
           levelId: 'A2',
           category: 'Vocabulary',
+          visualType: 'travel',
+          visualTip: "Passado de verbos irregulares: go → went | wake → woke",
           title: 'Daily Routine & Travel',
           duration: '7 min',
           locked: false,
@@ -251,30 +318,72 @@
           }
         },
         {
+          id: 'l-a2-2',
+          levelId: 'A2',
+          category: 'Business English',
+          visualType: 'meeting',
+          visualTip: "Para agendar: 'Are you available on Tuesday at 10 AM?'",
+          title: 'Scheduling Meetings & Calls',
+          duration: '6 min',
+          locked: false,
+          content: "Frases curtas para marcar reuniões: Can we meet tomorrow? Does 2 PM work for you? Let's reschedule.",
+          audioText: "Hi! Does two PM work for you to have a quick call tomorrow?",
+          question: {
+            type: 'choice',
+            prompt: "O que significa 'Does 2 PM work for you?'",
+            options: ['Você trabalha às 2?', 'Às 14h funciona para você?', 'A reunião acabou às 2?', 'O projeto custa 2?'],
+            answer: 'Às 14h funciona para você?',
+            explanation: "Essa é a forma mais natural em inglês corporativo para confirmar se um horário está bom."
+          }
+        },
+        {
           id: 'l-b1-1',
           levelId: 'B1',
           category: 'Speaking',
-          title: 'IT Daily Stand-up Meetings',
+          visualType: 'meeting',
+          visualTip: "Roteiro rápido: 1) Status  2) Próximo passo  3) Dúvida/Impedimento",
+          title: 'Team Updates & Meetings',
           duration: '8 min',
           locked: false,
-          content: "Estrutura rápida para dailies: 1) Yesterday I worked on... 2) Today I will focus on... 3) No blockers for now.",
-          audioText: "Yesterday I fixed a login bug. Today I will deploy the update. No blockers so far.",
+          content: "Estrutura objetiva para reuniões de equipe: 1) Last week I finished... 2) Today I will focus on... 3) No blockers for now.",
+          audioText: "Yesterday I finished the client report. Today I will prepare the presentation. No blockers so far.",
           question: {
             type: 'choice',
             prompt: "Como dizer que nada está impedindo seu trabalho na reunião?",
-            options: ['I have no blockers', 'I am blocked', 'I stop the server', 'It is broken'],
+            options: ['I have no blockers', 'I am blocked', 'I stop the project', 'It is broken'],
             answer: 'I have no blockers',
-            explanation: "'Blocker' é o termo padrão em equipes de TI para algo que impede o progresso."
+            explanation: "'Blocker' é muito usado em reuniões corporativas para indicar algo que impede o progresso."
+          }
+        },
+        {
+          id: 'l-b1-2',
+          levelId: 'B1',
+          category: 'Problem Solving',
+          visualType: 'problem',
+          visualTip: "Fórmula: Identificar o problema → Propor solução imediata",
+          title: 'Raising & Solving Workplace Issues',
+          duration: '8 min',
+          locked: false,
+          content: "Como levantar um problema de forma construtiva: 'We noticed a delay in...', 'One possible solution is to...', 'Let's align on the next steps.'",
+          audioText: "We noticed a slight delay in the delivery. One possible solution is to prioritize the main items first.",
+          question: {
+            type: 'choice',
+            prompt: "Qual frase propõe uma solução de forma colaborativa?",
+            options: ['That is your fault', 'One possible solution is to...', 'I cannot do anything', 'Ignore the deadline'],
+            answer: 'One possible solution is to...',
+            explanation: "Trazer alternativas em vez de apenas apontar o erro demonstra maturidade profissional."
           }
         },
         {
           id: 'l-b2-1',
           levelId: 'B2',
           category: 'Listening',
+          visualType: 'problem',
+          visualTip: "Phrasal Verbs: look into (investigar) • follow up (dar retorno)",
           title: 'Troubleshooting With Clients',
           duration: '9 min',
           locked: false,
-          content: "Phrasal verbs úteis em suporte: look into (investigar), figure out (descobrir/resolver), follow up (dar retorno).",
+          content: "Phrasal verbs úteis em atendimento e negócios: look into (investigar), figure out (descobrir/resolver), follow up (dar retorno).",
           audioText: "I will look into this issue right away and follow up with you in thirty minutes.",
           question: {
             type: 'choice',
@@ -285,9 +394,30 @@
           }
         },
         {
+          id: 'l-b2-2',
+          levelId: 'B2',
+          category: 'Business English',
+          visualType: 'meeting',
+          visualTip: "Diplomacia: 'I see your point, however...'",
+          title: 'Disagreeing Politely in Meetings',
+          duration: '8 min',
+          locked: false,
+          content: "No ambiente corporativo, discorde sem gerar atrito: 'I see where you're coming from, however...', 'Have we considered...?'",
+          audioText: "I see where you are coming from, however, we should also consider the budget impact.",
+          question: {
+            type: 'choice',
+            prompt: "Qual expressão é ideal para discordar com educação em uma reunião?",
+            options: ['You are wrong', "I see where you're coming from, however...", 'No way', 'Stop talking'],
+            answer: "I see where you're coming from, however...",
+            explanation: "Validar o ponto de vista do colega antes de apresentar o seu mantém a conversa produtiva."
+          }
+        },
+        {
           id: 'l-c1-1',
           levelId: 'C1',
           category: 'Reading',
+          visualType: 'executive',
+          visualTip: "Tom executivo: 'From my perspective' / 'I recommend prioritizing'",
           title: 'Executive Updates & Influence',
           duration: '10 min',
           locked: false,
@@ -305,6 +435,8 @@
           id: 'l-c2-1',
           levelId: 'C2',
           category: 'Practice',
+          visualType: 'executive',
+          visualTip: "Negociação: concisão + foco em ganhos mútuos",
           title: 'High-Stakes Negotiation Nuances',
           duration: '12 min',
           locked: false,
@@ -536,7 +668,19 @@
                 <span class="px-2.5 py-0.5 rounded-md bg-amber-500/15 text-amber-600 text-xs font-bold">${lesson.category}</span>
                 <span class="text-xs text-muted-theme">⏱ ${lesson.duration}</span>
               </div>
-              <h2 class="text-2xl font-bold mb-3">${lesson.title}</h2>
+              <h2 class="text-2xl font-bold mb-4">${lesson.title}</h2>
+
+              <!-- Bloco Visual Ilustrativo -->
+              <div class="grid sm:grid-cols-5 gap-4 mb-5 items-center">
+                <div class="sm:col-span-3">
+                  ${getIllustrationSVG(lesson.visualType || 'meeting')}
+                </div>
+                <div class="sm:col-span-2 surface-soft rounded-xl p-4 h-full flex flex-col justify-center border-l-4 border-amber-500">
+                  <p class="text-[10px] font-bold uppercase tracking-wider text-amber-600 mb-1">👁️ Dica Visual</p>
+                  <p class="text-xs font-semibold leading-relaxed">${lesson.visualTip || 'Preste atenção no contexto e repita em voz alta.'}</p>
+                </div>
+              </div>
+
               <p class="text-sm leading-relaxed text-muted-theme mb-5">${lesson.content}</p>
 
               <div class="surface-soft rounded-xl p-4 mb-6 flex flex-wrap items-center justify-between gap-3">
@@ -635,7 +779,7 @@
                 <div>
                   <span class="text-xs font-bold text-amber-600 uppercase tracking-wider">• Nível atual: ${activeStudent.level}</span>
                   <h2 class="text-2xl font-bold mt-1">Bem-vindo de volta, <span class="text-sky-600">${activeStudent.name}</span>!</h2>
-                  <p class="text-sm text-muted-theme mt-1">Avance em pequenas lições práticas com áudio em inglês e correção imediata.</p>
+                  <p class="text-sm text-muted-theme mt-1">Business English, reuniões, resolução de problemas e inglês real do dia a dia.</p>
                 </div>
                 <div class="flex gap-3">
                   <div class="surface-soft rounded-xl px-4 py-2.5 text-center min-w-[78px]">
@@ -771,6 +915,8 @@
         id: 'l-' + Date.now(),
         levelId,
         category,
+        visualType: category === 'Business English' ? 'meeting' : 'problem',
+        visualTip: 'Dica visual: associe a frase principal a uma situação real do seu trabalho.',
         title,
         duration: '5 min',
         locked: false,
@@ -834,6 +980,8 @@
                     ${state.levels.map(l => `<option value="${l.id}">${l.id} — ${l.name}</option>`).join('')}
                   </select>
                   <select id="newLesCat" class="input-theme rounded-lg px-3 py-2 text-xs">
+                    <option>Business English</option>
+                    <option>Problem Solving</option>
                     <option>Grammar</option>
                     <option>Vocabulary</option>
                     <option>Daily Expressions</option>
@@ -843,7 +991,7 @@
                     <option>Practice</option>
                   </select>
                 </div>
-                <input id="newLesTitle" required placeholder="Título da lição (ex: Phrasal Verbs for Tech)" class="input-theme w-full rounded-lg px-3 py-2 text-xs" />
+                <input id="newLesTitle" required placeholder="Título da lição (ex: Leading Global Meetings)" class="input-theme w-full rounded-lg px-3 py-2 text-xs" />
                 <textarea id="newLesContent" rows="2" placeholder="Resumo ou explicação curta..." class="input-theme w-full rounded-lg px-3 py-2 text-xs"></textarea>
                 <button type="submit" class="w-full py-2 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs transition">
                   + Publicar Lição
